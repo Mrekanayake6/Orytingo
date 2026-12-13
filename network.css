@@ -73,7 +73,10 @@
 ============================================================ */
 
 .network-visual {
-    min-height: 470px;
+    --net-node-size: 76px;
+    width: min(470px, 100%);
+    aspect-ratio: 1;
+    margin-inline: auto;
     position: relative;
     display: flex;
     align-items: center;
@@ -87,14 +90,14 @@
 }
 
 .orbit-one {
-    width: 330px;
-    height: 330px;
+    width: 72%;
+    height: 72%;
     animation: orbitPulse 4s ease-in-out infinite;
 }
 
 .orbit-two {
-    width: 450px;
-    height: 450px;
+    width: 88%;
+    height: 88%;
     border-color: rgba(255, 129, 62, 0.09);
     animation: orbitPulse 5s ease-in-out infinite reverse;
 }
@@ -114,8 +117,8 @@
 }
 
 .network-core {
-    width: 150px;
-    height: 150px;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
     background: var(--card);
     border: 1px solid rgba(255, 156, 103, .4);
@@ -143,29 +146,29 @@
     align-items: center;
     justify-content: center;
 
-    font-size: 1.3rem;
-    margin-bottom: 10px;
+    font-size: 20px;
+    margin-bottom: 11px;
 }
 
 .network-core span {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: .72rem;
+    font-size: .75rem;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: .12em;
 }
 
 .network-core small {
-    font-size: .52rem;
+    font-size: .53rem;
     color: var(--text-faint);
-    letter-spacing: .1em;
-    margin-top: 2px;
+    letter-spacing: .14em;
+    margin-top: 3px;
 }
 
 .network-node {
     position: absolute;
 
-    width: 76px;
-    height: 76px;
+    width: var(--net-node-size);
+    height: var(--net-node-size);
 
     border-radius: 18px;
 
@@ -188,6 +191,7 @@
 
 .network-node i {
     color: var(--orange-light);
+    font-size: 1rem;
 }
 
 .network-node span {
@@ -197,37 +201,37 @@
 }
 
 .node-1 {
-    top: 0;
-    right: 45px;
+    top: 8%;
+    right: 12%;
 }
 
 .node-2 {
-    right: -30px;
-    top: 190px;
+    right: -2%;
+    top: calc(50% - var(--net-node-size) / 2);
     animation-delay: .5s;
 }
 
 .node-3 {
-    right: 65px;
-    bottom: -5px;
+    right: 12%;
+    bottom: 8%;
     animation-delay: 1s;
 }
 
 .node-4 {
-    left: 65px;
-    bottom: -5px;
+    left: 12%;
+    bottom: 8%;
     animation-delay: 1.5s;
 }
 
 .node-5 {
-    left: -30px;
-    top: 190px;
+    left: -2%;
+    top: calc(50% - var(--net-node-size) / 2);
     animation-delay: 2s;
 }
 
 .node-6 {
-    left: 45px;
-    top: 0;
+    left: 12%;
+    top: 8%;
     animation-delay: 2.5s;
 }
 
@@ -753,6 +757,14 @@
    RESPONSIVE
 ============================================================ */
 
+@media (max-width: 1200px) {
+
+    .network-visual {
+        width: min(450px, 100%);
+    }
+
+}
+
 @media (max-width: 1100px) {
 
     .network-hero-inner {
@@ -815,8 +827,7 @@
     }
 
     .network-visual {
-        max-width: 500px;
-        width: 100%;
+        width: min(450px, 90vw);
         margin: 0 auto;
     }
 
@@ -852,8 +863,43 @@
     }
 
     .network-visual {
-        min-height: 400px;
-        transform: scale(.9);
+        --net-node-size: 66px;
+        width: min(400px, 90vw);
+        margin: 0 auto;
+    }
+
+    .network-core {
+        width: 144px;
+        height: 144px;
+    }
+
+    .network-core .core-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        font-size: 18px;
+        margin-bottom: 9px;
+    }
+
+    .network-core span {
+        font-size: .7rem;
+    }
+
+    .network-core small {
+        font-size: .5rem;
+    }
+
+    .network-node {
+        border-radius: 16px;
+        gap: 5px;
+    }
+
+    .network-node i {
+        font-size: .9rem;
+    }
+
+    .network-node span {
+        font-size: .63rem;
     }
 
     .network-service-grid {
@@ -891,10 +937,53 @@
     }
 
     .network-visual {
-        min-height: 340px;
-        transform: scale(.78);
-        margin-top: -20px;
-        margin-bottom: -20px;
+        --net-node-size: 58px;
+        width: min(330px, 100%);
+        margin: -10px auto -25px;
+    }
+
+    .network-core {
+        width: 126px;
+        height: 126px;
+    }
+
+    .network-core .core-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 16px;
+        margin-bottom: 7px;
+    }
+
+    .network-core span {
+        font-size: .64rem;
+        letter-spacing: .1em;
+    }
+
+    .network-core small {
+        font-size: .47rem;
+        letter-spacing: .12em;
+    }
+
+    .network-node {
+        border-radius: 14px;
+        gap: 4px;
+    }
+
+    .network-node i {
+        font-size: .82rem;
+    }
+
+    .network-node span {
+        font-size: .56rem;
+    }
+
+    .node-2 {
+        right: -3%;
+    }
+
+    .node-5 {
+        left: -3%;
     }
 
     .network-mini-stats {
@@ -1128,33 +1217,5 @@
     to {
         opacity: 1;
         transform: translateX(0) scale(1);
-    }
-}
-
-@media (max-width: 768px) {
-    @keyframes networkHeroRight {
-        from {
-            opacity: 0;
-            transform: translateY(25px) scale(.82);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0) scale(.9);
-        }
-    }
-}
-
-@media (max-width: 480px) {
-    @keyframes networkHeroRight {
-        from {
-            opacity: 0;
-            transform: translateY(20px) scale(.7);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0) scale(.78);
-        }
     }
 }

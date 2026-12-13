@@ -135,8 +135,8 @@
 .software-core {
     position: relative;
     z-index: 5;
-    width: 170px;
-    height: 170px;
+    width: 160px;
+    height: 160px;
     border: 1px solid rgba(255, 129, 62, .28);
     border-radius: 50%;
     background:
@@ -153,11 +153,11 @@
 }
 
 .software-core .core-icon {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     display: grid;
     place-items: center;
-    margin-bottom: 13px;
+    margin-bottom: 11px;
     border-radius: 15px;
     background: rgba(255, 129, 62, .12);
     border: 1px solid rgba(255, 129, 62, .2);
@@ -165,21 +165,21 @@
 
 .software-core .core-icon i {
     color: var(--software-accent-light);
-    font-size: 21px;
+    font-size: 20px;
 }
 
 .software-core span {
     font-family: "Space Grotesk", sans-serif;
-    font-size: .78rem;
+    font-size: .75rem;
     font-weight: 700;
-    letter-spacing: .15em;
+    letter-spacing: .12em;
 }
 
 .software-core small {
-    margin-top: 4px;
+    margin-top: 3px;
     color: var(--text-faint);
-    font-size: .55rem;
-    letter-spacing: .16em;
+    font-size: .53rem;
+    letter-spacing: .14em;
 }
 
 
@@ -853,6 +853,44 @@
         flex-wrap: wrap;
     }
 
+    .software-core {
+        width: 144px;
+        height: 144px;
+    }
+
+    .software-core .core-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        margin-bottom: 9px;
+    }
+
+    .software-core .core-icon i {
+        font-size: 18px;
+    }
+
+    .software-core span {
+        font-size: .7rem;
+    }
+
+    .software-core small {
+        font-size: .5rem;
+    }
+
+    .software-node {
+        min-width: 94px;
+        padding: 10px 12px;
+        border-radius: 11px;
+    }
+
+    .software-node i {
+        font-size: .76rem;
+    }
+
+    .software-node span {
+        font-size: .63rem;
+    }
+
     .software-service-grid,
     .package-grid {
         grid-template-columns: 1fr;
@@ -907,17 +945,44 @@
     }
 
     .software-visual {
-        width: 330px;
+        width: min(330px, 100%);
     }
 
     .software-core {
-        width: 130px;
-        height: 130px;
+        width: 126px;
+        height: 126px;
+    }
+
+    .software-core .core-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        margin-bottom: 7px;
+    }
+
+    .software-core .core-icon i {
+        font-size: 16px;
+    }
+
+    .software-core span {
+        font-size: .64rem;
+        letter-spacing: .1em;
+    }
+
+    .software-core small {
+        font-size: .47rem;
+        letter-spacing: .12em;
     }
 
     .software-node {
         min-width: auto;
         padding: 9px 10px;
+        border-radius: 10px;
+        gap: 6px;
+    }
+
+    .software-node i {
+        font-size: .72rem;
     }
 
     .software-node span {
@@ -1160,9 +1225,8 @@
     }
 
     .software-visual {
-        width: 330px;
-        margin-top: -10px;
-        margin-bottom: -25px;
+        width: min(330px, 100%);
+        margin: -10px auto -25px;
     }
 }
 
