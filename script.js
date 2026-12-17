@@ -21,10 +21,12 @@
     return;
   }
 
+  const robot = document.getElementById("loaderRobot");
+  const runner = document.getElementById("loaderRunner");
   const trackFill = document.getElementById("loaderTrackFill");
   const percentEl = document.getElementById("loaderPercent");
   const statusEl = document.getElementById("loaderStatusText");
-  const curtainTop = loader.querySelector(".loader-curtain-top");
+  const stage = runner ? runner.parentElement : null;
 
   let currentPercent = 0;
   let isPageLoaded = false;
@@ -32,17 +34,32 @@
   let rafId = null;
 
   const statusMessages = [
-    { threshold: 0, text: "INITIALIZING CORE" },
-    { threshold: 30, text: "CONNECTING INFRASTRUCTURE" },
-    { threshold: 65, text: "SYNCHRONIZING SYSTEMS" },
-    { threshold: 92, text: "CALIBRATING EXPERIENCE" },
+    { threshold: 0, text: "INITIALIZING CORE..." },
+    { threshold: 28, text: "CONNECTING INFRASTRUCTURE..." },
+    { threshold: 60, text: "SYNCHRONIZING ASSETS..." },
+    { threshold: 88, text: "FINALIZING SECURITY MESH..." },
     { threshold: 100, text: "ALL SYSTEMS ONLINE" }
   ];
 
+  let cachedTravel = -1;
+  const getTravel = () => {
+    if (cachedTravel >= 0) return cachedTravel;
+    if (runner && stage) {
+      cachedTravel = Math.max(0, stage.clientWidth - runner.clientWidth);
+      return cachedTravel;
+    }
+    return 0;
+  };
+
   const updateUI = (pct) => {
     const rounded = Math.min(100, Math.max(0, Math.floor(pct)));
-    if (percentEl) percentEl.textContent = rounded < 10 ? `0${rounded}` : String(rounded);
+    if (percentEl) percentEl.textContent = String(rounded);
     if (trackFill) trackFill.style.width = `${rounded}%`;
+
+    if (runner) {
+      const travel = getTravel();
+      runner.style.transform = `translateX(${(travel * (rounded / 100)).toFixed(1)}px)`;
+    }
 
     if (statusEl) {
       for (let i = statusMessages.length - 1; i >= 0; i--) {
@@ -56,9 +73,7 @@
     }
   };
 
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const finishLoader = (immediate = false) => {
+  const finishLoader = () => {
     if (isFinished) return;
     isFinished = true;
     if (rafId) cancelAnimationFrame(rafId);
@@ -66,14 +81,7 @@
     delete root.dataset.pageLoaderFallback;
 
     updateUI(100);
-
-    if (immediate) {
-      root.classList.remove("page-loading");
-      loader.remove();
-      return;
-    }
-
-    loader.classList.add("is-completing");
+    if (robot) robot.classList.remove("run");
 
     window.setTimeout(() => {
       loader.classList.add("is-hiding");
@@ -86,40 +94,40 @@
         loader.remove();
       };
 
-      if (curtainTop) {
-        curtainTop.addEventListener("transitionend", (event) => {
-          if (event.target === curtainTop) cleanUp();
-        }, { once: true });
-      }
-      window.setTimeout(cleanUp, 700);
-    }, 150);
+      loader.addEventListener("transitionend", (event) => {
+        if (event.target === loader) cleanUp();
+      }, { once: true });
+      window.setTimeout(cleanUp, 260);
+    }, 40);
   };
 
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced) {
-    finishLoader(true);
+    finishLoader();
     return;
   }
 
   const startTime = performance.now();
-  const minDuration = 1050; // Allows SVG circuit draw & wordmark reveal to complete cleanly
-  const maxTimeout = 2200; // Safety cap so mobile visitors are never blocked
+  const minDuration = 260; // ms minimum duration: snappy and swift
+  const maxTimeout = 1100; // ms safety timeout: never stall on mobile!
 
   const step = (now) => {
     const elapsed = now - startTime;
 
     if (isPageLoaded && elapsed >= minDuration) {
-      currentPercent += (100 - currentPercent) * 0.24 + 2.2;
+      currentPercent += 8.5;
     } else if (isPageLoaded) {
-      const target = Math.min(94, (elapsed / minDuration) * 94);
-      currentPercent += Math.max(0.9, (target - currentPercent) * 0.16);
+      currentPercent += 5.5;
     } else {
-      if (currentPercent < 42) currentPercent += 1.6;
-      else if (currentPercent < 72) currentPercent += 1.1;
-      else if (currentPercent < 90) currentPercent += 0.65;
+      // Snappy progressive advance even on slow mobile networks
+      if (currentPercent < 45) currentPercent += 3.8;
+      else if (currentPercent < 75) currentPercent += 3.0;
+      else if (currentPercent < 92) currentPercent += 2.2;
+      else currentPercent += 1.6;
     }
 
-    if (currentPercent >= 99.6 || elapsed >= maxTimeout) {
-      finishLoader(false);
+    if (currentPercent >= 100 || elapsed >= maxTimeout) {
+      finishLoader();
       return;
     }
 
@@ -133,6 +141,8 @@
     isPageLoaded = true;
   };
 
+  // Do not block loader on external webfonts over slow mobile networks;
+  // finish as soon as DOM is ready so the user is never stuck waiting!
   if (document.readyState === "interactive" || document.readyState === "complete") {
     markPageLoaded();
   } else {
@@ -141,8 +151,12 @@
   }
 
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) finishLoader(true);
+    if (event.persisted) finishLoader();
   }, { once: true });
+
+  window.addEventListener("resize", () => {
+    if (!isFinished) updateUI(currentPercent);
+  }, { passive: true });
 })();
 
 (() => {
@@ -2352,7 +2366,7 @@
         });
         loaderObs.observe(root, { attributes: true, attributeFilter: ["class"] });
         // Safety timeout in case loader is removed abruptly
-        setTimeout(startHeroLoop, 2600);
+        setTimeout(startHeroLoop, 800);
       } else {
         startHeroLoop();
       }
