@@ -23,22 +23,6 @@
     content="Custom software, web applications, business systems, networking, Wi-Fi, CCTV and IT infrastructure solutions across Sri Lanka.">
   <meta name="twitter:image" content="https://orytingo.lk/logo-full.png">
 
-  <script>
-    (() => {
-      const root = document.documentElement;
-      if (document.readyState === "complete") return;
-
-      root.classList.add("page-loading");
-      root.dataset.pageLoaderFallback = String(window.setTimeout(() => {
-        root.classList.remove("page-loading");
-        root.dataset.pageLoaderExpired = "true";
-        delete root.dataset.pageLoaderFallback;
-        const loader = document.getElementById("pageLoader");
-        if (loader) loader.remove();
-      }, 15000));
-    })();
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -52,7 +36,7 @@
   <link rel="manifest" href="site.webmanifest?v=4">
   <meta name="theme-color" content="#08090b">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="new.css?v=4.8">
+  <link rel="stylesheet" href="new.css?v=4.9">
 
   <script type="application/ld+json">
   {
@@ -71,78 +55,6 @@
     <div class="glow glow-blue"></div>
     <div class="glow glow-violet"></div>
     <div class="grid-overlay"></div>
-  </div>
-
-  <div class="page-loader" id="pageLoader" aria-hidden="true" inert>
-    <div class="loader-curtain loader-curtain-top" aria-hidden="true"></div>
-    <div class="loader-curtain loader-curtain-bottom" aria-hidden="true"></div>
-    <div class="loader-seam" aria-hidden="true"></div>
-    <div class="loader-ambient" aria-hidden="true"></div>
-
-    <div class="loader-corner loader-corner-tl" aria-hidden="true"></div>
-    <div class="loader-corner loader-corner-tr" aria-hidden="true"></div>
-    <div class="loader-corner loader-corner-bl" aria-hidden="true"></div>
-    <div class="loader-corner loader-corner-br" aria-hidden="true"></div>
-
-    <div class="loader-cinema">
-      <div class="loader-emblem-wrap">
-        <div class="loader-orbit loader-orbit-outer" aria-hidden="true"></div>
-        <div class="loader-orbit loader-orbit-inner" aria-hidden="true"></div>
-        <div class="loader-core-bloom" aria-hidden="true"></div>
-        <div class="loader-pulse-wave" aria-hidden="true"></div>
-
-        <svg class="loader-brand-svg" viewBox="0 0 240 152" fill="none" xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true">
-          <defs>
-            <linearGradient id="otLoaderSilver" x1="6" y1="6" x2="233" y2="145" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="55%" stop-color="#e3e7ef" />
-              <stop offset="100%" stop-color="#b8c0cf" />
-            </linearGradient>
-            <radialGradient id="otLoaderCore" cx="38%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#ffc299" />
-              <stop offset="55%" stop-color="#ff813e" />
-              <stop offset="100%" stop-color="#e05514" />
-            </radialGradient>
-          </defs>
-
-          <!-- Exact Vector OryTingo Logo Mark -->
-          <path class="loader-svg-path path-body" pathLength="100" fill-rule="evenodd"
-            d="M 232.58 60.50 L 187.64 60.50 A 28.0 28.0 0 1 0 186.98 91.50 L 232.35 91.50 A 70.2 70.2 0 0 1 104.04 112.00 L 83.14 112.00 A 17.8 17.8 0 1 1 83.57 98.00 L 111.85 98.00 A 56.8 56.8 0 0 0 212.84 104.50 L 194.38 104.50 A 42.0 42.0 0 1 1 194.38 46.50 L 212.84 46.50 A 56.8 56.8 0 0 0 115.16 46.50 L 82.64 46.50 A 17.8 17.8 0 1 1 83.93 32.50 L 108.51 32.50 A 70.2 70.2 0 0 1 232.58 60.50 Z M 75.20 38.00 A 8.2 8.2 0 1 0 58.80 38.00 A 8.2 8.2 0 1 0 75.20 38.00 Z M 75.20 104.50 A 8.2 8.2 0 1 0 58.80 104.50 A 8.2 8.2 0 1 0 75.20 104.50 Z" />
-
-          <path class="loader-svg-path path-mid" pathLength="100" fill-rule="evenodd"
-            d="M 41.07 65.00 L 94.59 65.00 A 70.2 70.2 0 0 1 96.71 55.50 L 110.84 55.50 A 56.8 56.8 0 0 0 108.83 89.00 L 95.11 89.00 A 70.2 70.2 0 0 1 93.89 79.00 L 40.64 79.00 A 17.8 17.8 0 1 1 41.07 65.00 Z M 32.70 71.50 A 8.2 8.2 0 1 0 16.30 71.50 A 8.2 8.2 0 1 0 32.70 71.50 Z" />
-
-          <!-- Brand Ember Core Orb -->
-          <circle class="loader-svg-core" cx="164" cy="75.5" r="19.5" fill="url(#otLoaderCore)" />
-        </svg>
-      </div>
-
-      <div class="loader-wordmark-wrap">
-        <div class="loader-wordmark-mask">
-          <div class="loader-wordmark" data-text="ORYTINGO">ORYTINGO</div>
-        </div>
-        <div class="loader-hairline" aria-hidden="true"></div>
-        <div class="loader-tagline">NETWORKS &amp; SOFTWARE SOLUTIONS</div>
-      </div>
-    </div>
-
-    <div class="loader-hud">
-      <div class="loader-hud-track">
-        <div class="loader-track-fill" id="loaderTrackFill">
-          <span class="loader-track-lead" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="loader-hud-meta">
-        <div class="loader-status">
-          <span class="loader-pulse-dot" aria-hidden="true"></span>
-          <span class="loader-status-text" id="loaderStatusText">INITIALIZING CORE</span>
-        </div>
-        <div class="loader-counter">
-          <span class="loader-percent" id="loaderPercent">00</span><span class="loader-percent-symbol">%</span>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- NAV -->
@@ -964,7 +876,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=4.7" defer></script>
+  <script src="script.js?v=4.8" defer></script>
 
 </body>
 

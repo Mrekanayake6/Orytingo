@@ -4,148 +4,6 @@
 ============================================================ */
 
 (() => {
-  const loader = document.getElementById("pageLoader");
-  if (!loader || loader.dataset.loaderInitialized === "true") return;
-
-  loader.dataset.loaderInitialized = "true";
-  const root = document.documentElement;
-  const fallbackTimer = root.dataset.pageLoaderFallback
-    ? Number(root.dataset.pageLoaderFallback)
-    : null;
-
-  if (root.dataset.pageLoaderExpired === "true") {
-    if (fallbackTimer !== null) clearTimeout(fallbackTimer);
-    delete root.dataset.pageLoaderFallback;
-    root.classList.remove("page-loading");
-    loader.remove();
-    return;
-  }
-
-  const trackFill = document.getElementById("loaderTrackFill");
-  const percentEl = document.getElementById("loaderPercent");
-  const statusEl = document.getElementById("loaderStatusText");
-  const curtainTop = loader.querySelector(".loader-curtain-top");
-
-  let currentPercent = 0;
-  let isPageLoaded = false;
-  let isFinished = false;
-  let rafId = null;
-
-  const statusMessages = [
-    { threshold: 0, text: "INITIALIZING CORE" },
-    { threshold: 30, text: "CONNECTING INFRASTRUCTURE" },
-    { threshold: 65, text: "SYNCHRONIZING SYSTEMS" },
-    { threshold: 92, text: "CALIBRATING EXPERIENCE" },
-    { threshold: 100, text: "ALL SYSTEMS ONLINE" }
-  ];
-
-  const updateUI = (pct) => {
-    const rounded = Math.min(100, Math.max(0, Math.floor(pct)));
-    if (percentEl) percentEl.textContent = rounded < 10 ? `0${rounded}` : String(rounded);
-    if (trackFill) trackFill.style.width = `${rounded}%`;
-
-    if (statusEl) {
-      for (let i = statusMessages.length - 1; i >= 0; i--) {
-        if (rounded >= statusMessages[i].threshold) {
-          if (statusEl.textContent !== statusMessages[i].text) {
-            statusEl.textContent = statusMessages[i].text;
-          }
-          break;
-        }
-      }
-    }
-  };
-
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const finishLoader = (immediate = false) => {
-    if (isFinished) return;
-    isFinished = true;
-    if (rafId) cancelAnimationFrame(rafId);
-    if (fallbackTimer !== null) clearTimeout(fallbackTimer);
-    delete root.dataset.pageLoaderFallback;
-
-    updateUI(100);
-
-    if (immediate) {
-      root.classList.remove("page-loading");
-      loader.remove();
-      return;
-    }
-
-    loader.classList.add("is-completing");
-
-    window.setTimeout(() => {
-      loader.classList.add("is-hiding");
-      root.classList.remove("page-loading");
-
-      let cleaned = false;
-      const cleanUp = () => {
-        if (cleaned) return;
-        cleaned = true;
-        loader.remove();
-      };
-
-      if (curtainTop) {
-        curtainTop.addEventListener("transitionend", (event) => {
-          if (event.target === curtainTop) cleanUp();
-        }, { once: true });
-      }
-      window.setTimeout(cleanUp, 700);
-    }, 150);
-  };
-
-  if (prefersReduced) {
-    finishLoader(true);
-    return;
-  }
-
-  const startTime = performance.now();
-  const minDuration = 1050; // Allows SVG circuit draw & wordmark reveal to complete cleanly
-  const maxTimeout = 2200; // Safety cap so mobile visitors are never blocked
-
-  const step = (now) => {
-    const elapsed = now - startTime;
-
-    if (isPageLoaded && elapsed >= minDuration) {
-      currentPercent += (100 - currentPercent) * 0.24 + 2.2;
-    } else if (isPageLoaded) {
-      const target = Math.min(94, (elapsed / minDuration) * 94);
-      currentPercent += Math.max(0.9, (target - currentPercent) * 0.16);
-    } else {
-      if (currentPercent < 42) currentPercent += 1.6;
-      else if (currentPercent < 72) currentPercent += 1.1;
-      else if (currentPercent < 90) currentPercent += 0.65;
-    }
-
-    if (currentPercent >= 99.6 || elapsed >= maxTimeout) {
-      finishLoader(false);
-      return;
-    }
-
-    updateUI(currentPercent);
-    rafId = requestAnimationFrame(step);
-  };
-
-  rafId = requestAnimationFrame(step);
-
-  const markPageLoaded = () => {
-    isPageLoaded = true;
-  };
-
-  if (document.readyState === "interactive" || document.readyState === "complete") {
-    markPageLoaded();
-  } else {
-    document.addEventListener("DOMContentLoaded", markPageLoaded, { once: true });
-    window.addEventListener("load", markPageLoaded, { once: true });
-  }
-
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) finishLoader(true);
-  }, { once: true });
-})();
-
-(() => {
 
   /* =========================
      Footer Year
@@ -1202,31 +1060,10 @@
   const slopeAt = (x) => -amp * Math.cos(((x - x0) / wl) * Math.PI * 2) * (Math.PI * 2 / wl);
   const targetX = () => x0 + (maxScroll ? readY() / maxScroll : 0) * (x1 - x0);
 
-  /* [LOADER FIX] පිටුව සම්පූර්ණයෙන්ම load වී loader එක අයින් වූ පසු පමණක් robot පෙන්වීම */
   function revealMascot() {
     if (hasRevealed) return;
-    if (root.classList.contains('page-loading')) {
-      const observer = new MutationObserver(() => {
-        if (!root.classList.contains('page-loading')) {
-          observer.disconnect();
-          hasRevealed = true;
-          setTimeout(() => layer.classList.add('ready'), 180);
-        }
-      });
-      observer.observe(root, { attributes: true, attributeFilter: ['class'] });
-
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          if (!hasRevealed) {
-            hasRevealed = true;
-            layer.classList.add('ready');
-          }
-        }, 300);
-      }, { once: true });
-    } else {
-      hasRevealed = true;
-      setTimeout(() => layer.classList.add('ready'), 100);
-    }
+    hasRevealed = true;
+    setTimeout(() => layer.classList.add('ready'), 100);
   }
 
   function build() {
@@ -2342,20 +2179,7 @@
         scheduleWordmark();
       };
 
-      const root = document.documentElement;
-      if (root.classList.contains("page-loading")) {
-        const loaderObs = new MutationObserver(() => {
-          if (!root.classList.contains("page-loading")) {
-            loaderObs.disconnect();
-            startHeroLoop();
-          }
-        });
-        loaderObs.observe(root, { attributes: true, attributeFilter: ["class"] });
-        // Safety timeout in case loader is removed abruptly
-        setTimeout(startHeroLoop, 2600);
-      } else {
-        startHeroLoop();
-      }
+      startHeroLoop();
 
       // 7. Safety checks for initial layout settling on slower mobile devices
       setTimeout(updateLockupSize, 200);
