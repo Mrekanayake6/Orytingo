@@ -298,7 +298,7 @@ button {
 .loader-emblem-wrap {
   position: relative;
   width: clamp(152px, 34vw, 200px);
-  aspect-ratio: 245 / 160;
+  aspect-ratio: 240 / 152;
   display: grid;
   place-items: center;
   overflow: visible;
@@ -306,8 +306,8 @@ button {
 
 .loader-orbit {
   position: absolute;
-  left: 67.755%;
-  top: 50%;
+  left: 68.333%;
+  top: 49.67%;
   border-radius: 50%;
   pointer-events: none;
   transform: translate(-50%, -50%) rotate(0deg);
@@ -351,8 +351,8 @@ button {
 
 .loader-core-bloom {
   position: absolute;
-  left: 67.755%;
-  top: 50%;
+  left: 68.333%;
+  top: 49.67%;
   width: clamp(82px, 18vw, 114px);
   height: clamp(82px, 18vw, 114px);
   border-radius: 50%;
@@ -378,10 +378,10 @@ button {
 
 .loader-pulse-wave {
   position: absolute;
-  left: 67.755%;
-  top: 50%;
-  width: 44px;
-  height: 44px;
+  left: 68.333%;
+  top: 49.67%;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1.5px solid rgba(255, 140, 74, 0.72);
   transform: translate(-50%, -50%) scale(0.4);
@@ -418,7 +418,7 @@ button {
 
 .loader-svg-path {
   stroke: rgba(255, 255, 255, 0.9);
-  stroke-width: 1.45;
+  stroke-width: 1.35;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 100;
@@ -427,23 +427,16 @@ button {
   fill-opacity: 0;
 }
 
-.loader-svg-path.path-inner {
+.loader-svg-path.path-body {
   animation:
-    loader-trace-draw 540ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards,
-    loader-trace-fill 400ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
+    loader-trace-draw 640ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards,
+    loader-trace-fill 400ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
 }
 
 .loader-svg-path.path-mid {
   animation:
-    loader-trace-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) 90ms forwards,
-    loader-trace-fill 400ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
-}
-
-.loader-svg-path.path-top,
-.loader-svg-path.path-bottom {
-  animation:
-    loader-trace-draw 600ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards,
-    loader-trace-fill 420ms cubic-bezier(0.16, 1, 0.3, 1) 380ms forwards;
+    loader-trace-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards,
+    loader-trace-fill 400ms cubic-bezier(0.16, 1, 0.3, 1) 360ms forwards;
 }
 
 @keyframes loader-trace-draw {
@@ -465,7 +458,7 @@ button {
 }
 
 .loader-svg-core {
-  transform-origin: 166px 80px;
+  transform-origin: 164px 75.5px;
   transform: scale(0.01);
   opacity: 0;
   filter: drop-shadow(0 0 14px rgba(255, 129, 62, 0.72));
