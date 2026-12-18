@@ -120,7 +120,13 @@ html.page-loading body {
 
 .page-loader.radar-loader {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 10000;
   display: grid;
   place-items: center;
@@ -136,6 +142,10 @@ html.page-loading body {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  -webkit-transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 540ms,
+    -webkit-transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
   transition:
     opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0s linear 540ms,
@@ -146,6 +156,7 @@ html.page-loading body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  -webkit-transform: scale(1.025);
   transform: scale(1.025);
 }
 
@@ -157,18 +168,29 @@ html.page-loading body {
   max-width: 100%;
 }
 
-/* Circular Radar Interface */
+/* Circular Radar Interface (explicit square dimensions prevent mobile flex/aspect-ratio collapse) */
 .radar-scope {
+  --radar-size: clamp(200px, 60vw, 290px);
   position: relative;
-  width: clamp(192px, 60vw, 290px);
-  aspect-ratio: 1;
+  width: var(--radar-size);
+  height: var(--radar-size);
+  flex: 0 0 auto;
   border-radius: 50%;
   display: grid;
   place-items: center;
   opacity: 0;
+  -webkit-transform: scale(0.92);
   transform: scale(0.92);
-  will-change: transform, opacity;
-  animation: radar-scope-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+  -webkit-animation: radar-scope-in 580ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+  animation: radar-scope-in 580ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+}
+
+@-webkit-keyframes radar-scope-in {
+  to {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
 }
 
 @keyframes radar-scope-in {
@@ -181,7 +203,10 @@ html.page-loading body {
 /* Subtle ambient glow inside scope */
 .radar-aura {
   position: absolute;
-  inset: -12%;
+  top: -12%;
+  right: -12%;
+  bottom: -12%;
+  left: -12%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 129, 62, 0.14) 0%, rgba(255, 156, 103, 0.04) 42%, transparent 70%);
   pointer-events: none;
@@ -190,7 +215,12 @@ html.page-loading body {
 /* Subtle Radial Grid Crosshairs */
 .radar-grid {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   overflow: hidden;
   pointer-events: none;
@@ -208,12 +238,14 @@ html.page-loading body {
 .radar-axis-v {
   width: 1px;
   height: 100%;
+  -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
 }
 
 .radar-axis-h {
   width: 100%;
   height: 1px;
+  -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
 }
 
@@ -225,17 +257,24 @@ html.page-loading body {
 }
 
 .radar-axis-d1 {
+  -webkit-transform: translate(-50%, -50%) rotate(45deg);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .radar-axis-d2 {
+  -webkit-transform: translate(-50%, -50%) rotate(-45deg);
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* Concentric Radar Rings */
 .radar-rings {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
@@ -244,6 +283,7 @@ html.page-loading body {
   left: 50%;
   top: 50%;
   border-radius: 50%;
+  -webkit-transform: translate(-50%, -50%) scale(0.88);
   transform: translate(-50%, -50%) scale(0.88);
   opacity: 0;
 }
@@ -251,30 +291,42 @@ html.page-loading body {
 .radar-ring-1 {
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(255, 129, 62, 0.2);
-  box-shadow: inset 0 0 28px rgba(255, 129, 62, 0.04);
-  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+  border: 1px solid rgba(255, 129, 62, 0.22);
+  box-shadow: inset 0 0 28px rgba(255, 129, 62, 0.045);
+  -webkit-animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards;
+  animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards;
 }
 
 .radar-ring-2 {
   width: 80%;
   height: 80%;
-  border: 1px solid rgba(245, 245, 245, 0.075);
-  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 210ms forwards;
+  border: 1px solid rgba(245, 245, 245, 0.08);
+  -webkit-animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+  animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
 }
 
 .radar-ring-3 {
   width: 60%;
   height: 60%;
-  border: 1px solid rgba(245, 245, 245, 0.06);
-  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+  border: 1px solid rgba(245, 245, 245, 0.065);
+  -webkit-animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 190ms forwards;
+  animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 190ms forwards;
 }
 
 .radar-ring-4 {
   width: 42%;
   height: 42%;
-  border: 1px solid rgba(255, 156, 103, 0.22);
-  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+  border: 1px solid rgba(255, 156, 103, 0.24);
+  -webkit-animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+  animation: radar-ring-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+}
+
+@-webkit-keyframes radar-ring-in {
+  to {
+    opacity: 1;
+    -webkit-transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 @keyframes radar-ring-in {
@@ -284,46 +336,73 @@ html.page-loading body {
   }
 }
 
-/* Glowing 360° Conic Radar Sweep */
-.radar-sweep {
+/* Decoupled Sweep Wrapper (fade-in) & Rotating 360° Conic Radar Sweep (single GPU transform animation) */
+.radar-sweep-wrap {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   overflow: hidden;
   pointer-events: none;
   z-index: 2;
   opacity: 0;
+  -webkit-animation: radar-sweep-reveal 420ms ease 120ms forwards;
+  animation: radar-sweep-reveal 420ms ease 120ms forwards;
+}
+
+.radar-sweep {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
   background: conic-gradient(
     from 0deg at 50% 50%,
     transparent 0deg,
-    transparent 262deg,
-    rgba(255, 129, 62, 0.035) 295deg,
-    rgba(255, 156, 103, 0.14) 334deg,
-    rgba(255, 129, 62, 0.34) 358deg,
-    rgba(255, 156, 103, 0.56) 360deg
+    transparent 260deg,
+    rgba(255, 129, 62, 0.04) 294deg,
+    rgba(255, 156, 103, 0.16) 334deg,
+    rgba(255, 129, 62, 0.38) 358deg,
+    rgba(255, 156, 103, 0.6) 360deg
   );
-  will-change: transform, opacity;
-  animation:
-    radar-sweep-reveal 460ms ease 220ms forwards,
-    radar-sweep-spin 2.2s linear 220ms infinite;
+  -webkit-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-animation: radar-sweep-spin 1.85s linear 0s infinite;
+  animation: radar-sweep-spin 1.85s linear 0s infinite;
 }
 
 /* Razor-thin leading scanner beam along 0° */
-.radar-sweep::before {
-  content: "";
+.radar-sweep-beam {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 1.5px;
+  width: 2px;
   height: 50%;
-  transform: translateX(-50%);
+  margin-left: -1px;
   background: linear-gradient(
     to bottom,
-    rgba(255, 156, 103, 0.95) 0%,
-    rgba(255, 129, 62, 0.65) 58%,
+    rgba(255, 156, 103, 0.98) 0%,
+    rgba(255, 129, 62, 0.7) 58%,
     rgba(255, 129, 62, 0) 100%
   );
-  box-shadow: 0 0 12px rgba(255, 129, 62, 0.78);
+  box-shadow: 0 0 10px rgba(255, 129, 62, 0.85);
+}
+
+@-webkit-keyframes radar-sweep-reveal {
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes radar-sweep-reveal {
@@ -332,87 +411,139 @@ html.page-loading body {
   }
 }
 
-@keyframes radar-sweep-spin {
+@-webkit-keyframes radar-sweep-spin {
   from {
-    transform: rotate(0deg);
+    -webkit-transform: translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 
   to {
-    transform: rotate(360deg);
+    -webkit-transform: translate3d(0, 0, 0) rotate(360deg);
+    transform: translate3d(0, 0, 0) rotate(360deg);
   }
 }
 
-/* Detected Scanning Points (synchronized with sweep angle / 2.2s rotation) */
+@keyframes radar-sweep-spin {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+/* Detected Scanning Points (synchronized with sweep angle / 1.85s rotation from 0ms) */
 .radar-blip {
   position: absolute;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: #FF9C67;
+  -webkit-transform: translate(-50%, -50%) scale(0.7);
   transform: translate(-50%, -50%) scale(0.7);
   opacity: 0;
   z-index: 3;
   pointer-events: none;
-  animation: radar-blip-ping 2.2s ease-out infinite;
+  -webkit-animation: radar-blip-ping 1.85s ease-out infinite;
+  animation: radar-blip-ping 1.85s ease-out infinite;
+  -webkit-animation-delay: var(--blip-delay, 0ms);
+  animation-delay: var(--blip-delay, 0ms);
 }
 
 .radar-blip::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 156, 103, 0.7);
+  border: 1px solid rgba(255, 156, 103, 0.72);
   opacity: 0;
+  -webkit-transform: scale(0.5);
   transform: scale(0.5);
-  animation: radar-blip-echo 2.2s ease-out infinite;
-  animation-delay: inherit;
+  -webkit-animation: radar-blip-echo 1.85s ease-out infinite;
+  animation: radar-blip-echo 1.85s ease-out infinite;
+  -webkit-animation-delay: var(--blip-delay, 0ms);
+  animation-delay: var(--blip-delay, 0ms);
 }
 
-/* Polar coordinates timed directly to beam passage: 220ms start + (angle/360)*2200ms */
+/* Polar coordinates timed directly to beam passage: (angle/360)*1850ms */
 .radar-blip-1 {
-  left: 67.8%;
-  top: 16.5%;
-  animation-delay: 391ms;
+  left: 79.0%;
+  top: 23.9%;
+  --blip-delay: 247ms;
 }
 
 .radar-blip-2 {
-  left: 92.8%;
-  top: 45.5%;
-  animation-delay: 733ms;
+  left: 88.0%;
+  top: 65.4%;
+  --blip-delay: 576ms;
 }
 
 .radar-blip-3 {
-  left: 66.4%;
-  top: 80.9%;
-  animation-delay: 1149ms;
+  left: 51.2%;
+  top: 84.0%;
+  --blip-delay: 915ms;
 }
 
 .radar-blip-4 {
-  left: 19.8%;
-  top: 79.2%;
-  animation-delay: 1601ms;
+  left: 14.9%;
+  top: 67.1%;
+  --blip-delay: 1254ms;
 }
 
 .radar-blip-5 {
-  left: 24.0%;
-  top: 29.7%;
-  animation-delay: 2102ms;
+  left: 23.2%;
+  top: 25.9%;
+  --blip-delay: 1603ms;
+}
+
+@-webkit-keyframes radar-blip-ping {
+  0% {
+    opacity: 1;
+    -webkit-transform: translate(-50%, -50%) scale(1.45);
+    transform: translate(-50%, -50%) scale(1.45);
+    box-shadow: 0 0 10px #FF813E, 0 0 22px rgba(255, 156, 103, 0.88);
+  }
+
+  18% {
+    opacity: 0.74;
+    -webkit-transform: translate(-50%, -50%) scale(1.05);
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 8px rgba(255, 129, 62, 0.55);
+  }
+
+  48% {
+    opacity: 0.16;
+    -webkit-transform: translate(-50%, -50%) scale(0.8);
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: none;
+  }
+
+  100% {
+    opacity: 0.1;
+    -webkit-transform: translate(-50%, -50%) scale(0.75);
+    transform: translate(-50%, -50%) scale(0.75);
+    box-shadow: none;
+  }
 }
 
 @keyframes radar-blip-ping {
   0% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.4);
-    box-shadow: 0 0 10px #FF813E, 0 0 22px rgba(255, 156, 103, 0.85);
+    transform: translate(-50%, -50%) scale(1.45);
+    box-shadow: 0 0 10px #FF813E, 0 0 22px rgba(255, 156, 103, 0.88);
   }
 
   18% {
-    opacity: 0.72;
+    opacity: 0.74;
     transform: translate(-50%, -50%) scale(1.05);
     box-shadow: 0 0 8px rgba(255, 129, 62, 0.55);
   }
 
-  46% {
+  48% {
     opacity: 0.16;
     transform: translate(-50%, -50%) scale(0.8);
     box-shadow: none;
@@ -425,13 +556,33 @@ html.page-loading body {
   }
 }
 
+@-webkit-keyframes radar-blip-echo {
+  0% {
+    opacity: 0.85;
+    -webkit-transform: scale(0.5);
+    transform: scale(0.5);
+  }
+
+  28% {
+    opacity: 0;
+    -webkit-transform: scale(2.6);
+    transform: scale(2.6);
+  }
+
+  100% {
+    opacity: 0;
+    -webkit-transform: scale(2.6);
+    transform: scale(2.6);
+  }
+}
+
 @keyframes radar-blip-echo {
   0% {
     opacity: 0.85;
     transform: scale(0.5);
   }
 
-  26% {
+  28% {
     opacity: 0;
     transform: scale(2.6);
   }
@@ -456,12 +607,31 @@ html.page-loading body {
 
 .radar-core-glow {
   position: absolute;
-  inset: 8%;
+  top: 8%;
+  right: 8%;
+  bottom: 8%;
+  left: 8%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 129, 62, 0.28) 0%, rgba(255, 156, 103, 0.08) 55%, transparent 76%);
   filter: blur(8px);
   pointer-events: none;
+  -webkit-animation: radar-core-breathe 2.6s ease-in-out infinite;
   animation: radar-core-breathe 2.6s ease-in-out infinite;
+}
+
+@-webkit-keyframes radar-core-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    -webkit-transform: scale(0.96);
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    -webkit-transform: scale(1.06);
+    transform: scale(1.06);
+  }
 }
 
 @keyframes radar-core-breathe {
@@ -484,9 +654,19 @@ html.page-loading body {
   height: auto;
   object-fit: contain;
   opacity: 0;
+  -webkit-transform: scale(0.9);
   transform: scale(0.9);
   filter: drop-shadow(0 0 12px rgba(255, 129, 62, 0.35));
-  animation: radar-logo-in 650ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+  -webkit-animation: radar-logo-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+  animation: radar-logo-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+}
+
+@-webkit-keyframes radar-logo-in {
+  to {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
 }
 
 @keyframes radar-logo-in {
@@ -504,8 +684,10 @@ html.page-loading body {
   text-align: center;
   margin-top: clamp(20px, 4vw, 28px);
   opacity: 0;
+  -webkit-transform: translateY(10px);
   transform: translateY(10px);
-  animation: radar-fade-up 620ms cubic-bezier(0.16, 1, 0.3, 1) 360ms forwards;
+  -webkit-animation: radar-fade-up 540ms cubic-bezier(0.16, 1, 0.3, 1) 220ms forwards;
+  animation: radar-fade-up 540ms cubic-bezier(0.16, 1, 0.3, 1) 220ms forwards;
 }
 
 .radar-title {
@@ -530,6 +712,14 @@ html.page-loading body {
   white-space: nowrap;
 }
 
+@-webkit-keyframes radar-fade-up {
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
 @keyframes radar-fade-up {
   to {
     opacity: 1;
@@ -545,8 +735,10 @@ html.page-loading body {
   flex-direction: column;
   gap: 9px;
   opacity: 0;
+  -webkit-transform: translateY(8px);
   transform: translateY(8px);
-  animation: radar-fade-up 580ms cubic-bezier(0.16, 1, 0.3, 1) 460ms forwards;
+  -webkit-animation: radar-fade-up 500ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+  animation: radar-fade-up 500ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
 }
 
 .radar-progress-track {
@@ -559,12 +751,16 @@ html.page-loading body {
 }
 
 .radar-progress-fill {
+  width: 100%;
   height: 100%;
-  width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, #FF813E 0%, #FF9C67 100%);
   box-shadow: 0 0 12px rgba(255, 129, 62, 0.6);
-  transition: width 120ms linear;
+  -webkit-transform-origin: left center;
+  transform-origin: left center;
+  -webkit-transform: scaleX(0);
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .radar-progress-meta {
@@ -595,7 +791,7 @@ html.page-loading body {
 
 @media (max-width: 480px) {
   .radar-scope {
-    width: clamp(185px, 58vw, 240px);
+    --radar-size: clamp(190px, 58vw, 240px);
   }
 
   .radar-progress-wrap {
@@ -605,7 +801,7 @@ html.page-loading body {
 
 @media (max-height: 540px) {
   .radar-scope {
-    width: min(46dvh, 210px);
+    --radar-size: min(44dvh, 210px);
   }
 
   .radar-brand {
@@ -622,35 +818,46 @@ html.page-loading body {
   .page-loader.radar-loader,
   .radar-scope,
   .radar-ring,
+  .radar-sweep-wrap,
   .radar-sweep,
   .radar-blip,
   .radar-blip::after,
   .radar-core-glow,
   .radar-logo,
   .radar-brand,
-  .radar-progress-wrap,
-  .radar-progress-fill {
+  .radar-progress-wrap {
+    -webkit-animation: none !important;
     animation: none !important;
+    -webkit-transition: none !important;
     transition: none !important;
   }
 
   .radar-scope,
   .radar-ring,
+  .radar-sweep-wrap,
   .radar-logo,
   .radar-brand,
   .radar-progress-wrap {
     opacity: 1 !important;
+    -webkit-transform: none !important;
     transform: none !important;
   }
 
   .radar-sweep {
     opacity: 0.65 !important;
+    -webkit-transform: rotate(35deg) !important;
     transform: rotate(35deg) !important;
   }
 
   .radar-blip {
     opacity: 0.75 !important;
+    -webkit-transform: translate(-50%, -50%) scale(1) !important;
     transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  .radar-progress-fill {
+    -webkit-transform: scaleX(1) !important;
+    transform: scaleX(1) !important;
   }
 }
 

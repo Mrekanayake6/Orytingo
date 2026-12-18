@@ -41,8 +41,13 @@
   ];
 
   const updateUI = (pct) => {
-    const rounded = Math.min(100, Math.max(0, Math.floor(pct)));
-    if (trackFill) trackFill.style.width = `${rounded}%`;
+    const clamped = Math.min(100, Math.max(0, pct));
+    const rounded = Math.floor(clamped);
+    if (trackFill) {
+      const scale = (clamped / 100).toFixed(4);
+      trackFill.style.webkitTransform = `scaleX(${scale})`;
+      trackFill.style.transform = `scaleX(${scale})`;
+    }
     if (percentEl) percentEl.textContent = `${rounded < 10 ? "0" : ""}${rounded}%`;
 
     if (statusEl) {
@@ -133,11 +138,14 @@
   recomputeTarget();
 
   const startTime = performance.now();
-  const minDuration = 1350; // Lets black screen -> radar reveal -> sweep & blip ping complete gracefully
-  const maxTimeout = 3500;  // Failsafe ceiling so visitors on slow connections are never stuck
+  let lastFrameTime = startTime;
+  const minDuration = 1950; // Allows black screen -> radar rings -> full 360° sweep & all 5 blips on fast mobile loads
+  const maxTimeout = 4200;  // Failsafe ceiling so visitors on slow connections are never stuck
 
   const tick = (now) => {
     const elapsed = now - startTime;
+    const dt = Math.min(50, Math.max(1, now - lastFrameTime));
+    lastFrameTime = now;
     const minRatio = Math.min(1, elapsed / minDuration);
 
     // Gate progress smoothly until both minimum sequence showcase and load state align
@@ -145,7 +153,7 @@
       ? Math.max(displayPercent, minRatio < 1 ? minRatio * 96 : 100)
       : Math.min(targetPercent, Math.max(18, minRatio * targetPercent + 10));
 
-    displayPercent += (gatedTarget - displayPercent) * 0.14;
+    displayPercent += (gatedTarget - displayPercent) * (1 - Math.exp(-dt * 0.009));
 
     if ((windowLoaded && elapsed >= minDuration && displayPercent >= 99.2) || elapsed >= maxTimeout) {
       finishLoader(false);
@@ -2370,7 +2378,7 @@
         });
         loaderObs.observe(root, { attributes: true, attributeFilter: ["class"] });
         // Safety timeout in case loader is removed abruptly
-        setTimeout(startHeroLoop, 3800);
+        setTimeout(startHeroLoop, 4500);
       } else {
         startHeroLoop();
       }
