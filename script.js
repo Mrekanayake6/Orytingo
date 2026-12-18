@@ -4,6 +4,13 @@
 ============================================================ */
 
 (() => {
+  const ua = navigator.userAgent || "";
+  if (/^((?!chrome|android).)*safari/i.test(ua) || /iPad|iPhone|iPod/.test(ua)) {
+    document.documentElement.classList.add("is-webkit-safari");
+  }
+})();
+
+(() => {
   const loader = document.getElementById("pageLoader");
   if (!loader || loader.dataset.loaderInitialized === "true") return;
 
@@ -91,8 +98,8 @@
       loader.addEventListener("transitionend", (event) => {
         if (event.target === loader) cleanUp();
       }, { once: true });
-      window.setTimeout(cleanUp, 620);
-    }, 180);
+      window.setTimeout(cleanUp, 440);
+    }, 120);
   };
 
   // Tie radar target progress to real document, font, and resource readiness
@@ -1889,7 +1896,7 @@
       topSvgHeight = getTopSvgHeight(newWidth);
       bottomSvgHeight = getBottomSvgHeight(newWidth);
 
-      const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      const isSafari = document.documentElement.classList.contains("is-webkit-safari") || /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
       const maxDpr = isMobile ? 1.25 : (isSafari ? 1.5 : 1.75);
       const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
@@ -2356,12 +2363,13 @@
         lastTouchTime = performance.now();
         updateLockupSize();
         updateCharMetrics();
-        triggerEntrancePulse();
         scheduleWordmark();
+        setTimeout(triggerEntrancePulse, 140);
       };
 
       const root = document.documentElement;
-      if (root.classList.contains("page-loading")) {
+      const hadPageLoader = root.classList.contains("page-loading");
+      if (hadPageLoader) {
         const loaderObs = new MutationObserver(() => {
           if (!root.classList.contains("page-loading")) {
             loaderObs.disconnect();
@@ -2373,11 +2381,10 @@
         setTimeout(startHeroLoop, 4500);
       } else {
         startHeroLoop();
+        // Safety checks for initial layout settling on slower mobile devices when loader isn't active
+        setTimeout(updateLockupSize, 200);
+        setTimeout(updateLockupSize, 600);
       }
-
-      // 7. Safety checks for initial layout settling on slower mobile devices
-      setTimeout(updateLockupSize, 200);
-      setTimeout(updateLockupSize, 600);
 
       const updatePointer = (clientX, clientY) => {
         cursor.x = clientX;
@@ -2408,6 +2415,8 @@
         window.addEventListener("touchend", () => { lastTouchTime = performance.now(); scheduleWordmark(); }, { passive: true });
       }
 
+      let lastWordmarkPaint = 0;
+
       const animateWordmark = (now) => {
         if (document.hidden) {
           if (isWordmarkActive) requestAnimationFrame(animateWordmark);
@@ -2421,7 +2430,15 @@
           return;
         }
 
+        const isSafari = root.classList.contains("is-webkit-safari");
         const idleTime = now - lastTouchTime;
+        const isActivelyTouching = hasPointerInteracted && (idleTime < 800);
+        if (isSafari && !isActivelyTouching && (now - lastWordmarkPaint < 30)) {
+          requestAnimationFrame(animateWordmark);
+          return;
+        }
+        lastWordmarkPaint = now;
+
         // Runs continuously in all motion states, gracefully tracking touches and breathing ambiently
         if (!hasPointerInteracted || idleTime > 1400) {
           const elapsed = (now - (animStartTime || now)) / 1000;
@@ -2437,9 +2454,7 @@
 
         // Pure write phase — ZERO getBoundingClientRect() inside the loop!
         if (cachedMetrics.chars.length === chars.length) {
-          const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
           const isMobileScreen = window.innerWidth <= 1024;
-          const isActivelyTouching = hasPointerInteracted && (idleTime < 800);
           const weightStep = isSafari
             ? (isActivelyTouching ? 50 : 90)
             : (isActivelyTouching ? 40 : (isMobileScreen ? 80 : 25));

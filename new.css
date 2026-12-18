@@ -143,21 +143,17 @@ html.page-loading body {
   visibility: visible;
   pointer-events: auto;
   -webkit-transition:
-    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0s linear 540ms,
-    -webkit-transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 380ms;
   transition:
-    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0s linear 540ms,
-    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 380ms;
 }
 
 .page-loader.radar-loader.is-hiding {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  -webkit-transform: scale(1.025);
-  transform: scale(1.025);
 }
 
 .radar-stage {
@@ -440,6 +436,7 @@ html.page-loading body {
   height: 5px;
   border-radius: 50%;
   background: #FF9C67;
+  box-shadow: 0 0 8px rgba(255, 129, 62, 0.65);
   -webkit-transform: translate(-50%, -50%) scale(0.7);
   transform: translate(-50%, -50%) scale(0.7);
   opacity: 0;
@@ -505,28 +502,24 @@ html.page-loading body {
     opacity: 1;
     -webkit-transform: translate(-50%, -50%) scale(1.45);
     transform: translate(-50%, -50%) scale(1.45);
-    box-shadow: 0 0 10px #FF813E, 0 0 22px rgba(255, 156, 103, 0.88);
   }
 
   18% {
     opacity: 0.74;
     -webkit-transform: translate(-50%, -50%) scale(1.05);
     transform: translate(-50%, -50%) scale(1.05);
-    box-shadow: 0 0 8px rgba(255, 129, 62, 0.55);
   }
 
   48% {
     opacity: 0.16;
     -webkit-transform: translate(-50%, -50%) scale(0.8);
     transform: translate(-50%, -50%) scale(0.8);
-    box-shadow: none;
   }
 
   100% {
     opacity: 0.1;
     -webkit-transform: translate(-50%, -50%) scale(0.75);
     transform: translate(-50%, -50%) scale(0.75);
-    box-shadow: none;
   }
 }
 
@@ -534,25 +527,21 @@ html.page-loading body {
   0% {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1.45);
-    box-shadow: 0 0 10px #FF813E, 0 0 22px rgba(255, 156, 103, 0.88);
   }
 
   18% {
     opacity: 0.74;
     transform: translate(-50%, -50%) scale(1.05);
-    box-shadow: 0 0 8px rgba(255, 129, 62, 0.55);
   }
 
   48% {
     opacity: 0.16;
     transform: translate(-50%, -50%) scale(0.8);
-    box-shadow: none;
   }
 
   100% {
     opacity: 0.1;
     transform: translate(-50%, -50%) scale(0.75);
-    box-shadow: none;
   }
 }
 
@@ -607,13 +596,12 @@ html.page-loading body {
 
 .radar-core-glow {
   position: absolute;
-  top: 8%;
-  right: 8%;
-  bottom: 8%;
-  left: 8%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 129, 62, 0.28) 0%, rgba(255, 156, 103, 0.08) 55%, transparent 76%);
-  filter: blur(8px);
+  background: radial-gradient(circle, rgba(255, 129, 62, 0.24) 0%, rgba(255, 156, 103, 0.09) 42%, transparent 72%);
   pointer-events: none;
   -webkit-animation: radar-core-breathe 2.6s ease-in-out infinite;
   animation: radar-core-breathe 2.6s ease-in-out infinite;
@@ -656,7 +644,6 @@ html.page-loading body {
   opacity: 0;
   -webkit-transform: scale(0.9);
   transform: scale(0.9);
-  filter: drop-shadow(0 0 12px rgba(255, 129, 62, 0.35));
   -webkit-animation: radar-logo-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
   animation: radar-logo-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
 }
@@ -823,29 +810,33 @@ html.page-loading body {
   z-index: -1;
   background: var(--bg);
   overflow: hidden;
+  contain: strict;
+}
+
+html.page-loading .bg-field {
+  visibility: hidden;
 }
 
 .glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.28;
+  pointer-events: none;
 }
 
 .glow-blue {
-  width: 620px;
-  height: 620px;
-  top: -180px;
-  left: -120px;
-  background: radial-gradient(circle, var(--blue), transparent 70%);
+  width: 820px;
+  height: 820px;
+  top: -280px;
+  left: -220px;
+  background: radial-gradient(circle, rgba(255, 129, 62, 0.16) 0%, rgba(255, 129, 62, 0.06) 36%, rgba(255, 129, 62, 0.015) 58%, transparent 72%);
 }
 
 .glow-violet {
-  width: 560px;
-  height: 560px;
-  top: 30%;
-  right: -180px;
-  background: radial-gradient(circle, var(--violet), transparent 70%);
+  width: 760px;
+  height: 760px;
+  top: calc(30% - 100px);
+  right: -280px;
+  background: radial-gradient(circle, rgba(255, 156, 103, 0.14) 0%, rgba(255, 156, 103, 0.05) 36%, rgba(255, 156, 103, 0.012) 58%, transparent 72%);
 }
 
 .grid-overlay {
@@ -875,7 +866,7 @@ html.page-loading body {
   }
 
   .glow-violet {
-    top: 30svh;
+    top: calc(30svh - 100px);
   }
 
   .grid-overlay {
@@ -4908,18 +4899,26 @@ body.mobile-sheet-open {
   animation: heroLockupFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Ambient Logo Glow */
+/* Hold hero CSS entrance animations while loader is active so Safari paints cleanly on reveal */
+html.page-loading .hero-stage-kicker,
+html.page-loading .hero-lockup-container,
+html.page-loading .hero-headline-wrap {
+  -webkit-animation: none;
+  animation: none;
+  opacity: 0;
+}
+
+/* Ambient Logo Glow (gradient feathered without Safari blur shader pass) */
 .hero-logo-glow {
   pointer-events: none;
   position: absolute;
-  bottom: 2px;
+  bottom: 0;
   left: 50%;
-  height: 10px;
-  width: 60%;
+  height: 18px;
+  width: 72%;
   transform: translateX(-50%) translateZ(0);
   border-radius: 9999px;
-  background: radial-gradient(ellipse at center, rgba(255, 129, 62, 0.42) 0%, rgba(255, 156, 103, 0.14) 55%, transparent 80%);
-  filter: blur(4px);
+  background: radial-gradient(ellipse at center, rgba(255, 129, 62, 0.34) 0%, rgba(255, 156, 103, 0.12) 48%, transparent 76%);
 }
 
 .hero-logo-img {
@@ -4985,6 +4984,12 @@ body.mobile-sheet-open {
   transition: font-variation-settings 0.12s ease-out, -webkit-font-variation-settings 0.12s ease-out;
 }
 
+/* Prevent overlapping CoreText glyph transitions inside RAF loop on Safari / iOS WebKit */
+html.is-webkit-safari .orytingo-char-span {
+  -webkit-transition: none !important;
+  transition: none !important;
+}
+
 /* Inline Emblem Logo Suffix (Active Across All Screen Sizes) */
 .hero-logo-desktop {
   display: inline-flex !important;
@@ -5010,7 +5015,6 @@ body.mobile-sheet-open {
 .hero-logo-desktop-box .hero-logo-img {
   max-width: 100%;
   max-height: 100%;
-  filter: drop-shadow(0 8px 20px rgba(255, 129, 62, 0.26));
 }
 
 /* Headline & Description */
