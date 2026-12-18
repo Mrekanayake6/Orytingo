@@ -814,53 +814,6 @@ html.page-loading body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-loader.radar-loader,
-  .radar-scope,
-  .radar-ring,
-  .radar-sweep-wrap,
-  .radar-sweep,
-  .radar-blip,
-  .radar-blip::after,
-  .radar-core-glow,
-  .radar-logo,
-  .radar-brand,
-  .radar-progress-wrap {
-    -webkit-animation: none !important;
-    animation: none !important;
-    -webkit-transition: none !important;
-    transition: none !important;
-  }
-
-  .radar-scope,
-  .radar-ring,
-  .radar-sweep-wrap,
-  .radar-logo,
-  .radar-brand,
-  .radar-progress-wrap {
-    opacity: 1 !important;
-    -webkit-transform: none !important;
-    transform: none !important;
-  }
-
-  .radar-sweep {
-    opacity: 0.65 !important;
-    -webkit-transform: rotate(35deg) !important;
-    transform: rotate(35deg) !important;
-  }
-
-  .radar-blip {
-    opacity: 0.75 !important;
-    -webkit-transform: translate(-50%, -50%) scale(1) !important;
-    transform: translate(-50%, -50%) scale(1) !important;
-  }
-
-  .radar-progress-fill {
-    -webkit-transform: scaleX(1) !important;
-    transform: scaleX(1) !important;
-  }
-}
-
 /* ============================================================
    Background field
 ============================================================ */

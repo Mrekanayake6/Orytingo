@@ -95,12 +95,6 @@
     }, 180);
   };
 
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced) {
-    finishLoader(true);
-    return;
-  }
-
   // Tie radar target progress to real document, font, and resource readiness
   const recomputeTarget = () => {
     if (windowLoaded) targetPercent = 100;
@@ -1782,8 +1776,6 @@
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* --- 1. Interactive Grid Canvas --- */
     const config = {
