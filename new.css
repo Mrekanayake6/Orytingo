@@ -112,257 +112,545 @@ button {
 }
 
 /* ============================================================
-   Initial page loader
+   Initial page loader — Futuristic Radar Scanner
 ============================================================ */
-.page-loader {
+html.page-loading body {
+  overflow: hidden;
+}
+
+.page-loader.radar-loader {
   position: fixed;
   inset: 0;
   z-index: 10000;
   display: grid;
   place-items: center;
-  padding: 24px;
-  background-color: #07080b;
-  background-image:
-    radial-gradient(circle at 50% 50%, rgba(255, 129, 62, 0.09) 0%, rgba(7, 8, 11, 0.94) 65%, #07080b 100%),
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 100% 100%, 36px 36px, 36px 36px;
-  background-position: center, center, center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    max(20px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(20px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  background: #08090B;
+  overflow: hidden;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 250ms cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0s linear 250ms,
-    transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 540ms,
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.page-loader.is-hiding {
+.page-loader.radar-loader.is-hiding {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(1.035);
-  filter: blur(8px);
+  transform: scale(1.025);
 }
 
-.loader-card {
-  position: relative;
+.radar-stage {
   display: flex;
   flex-direction: column;
-  width: min(390px, calc(100vw - 36px));
-  padding: 24px 22px 20px;
-  background: rgba(13, 15, 20, 0.88);
-  border: 1px solid rgba(255, 129, 62, 0.22);
-  border-radius: 18px;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.8),
-    0 0 35px rgba(255, 129, 62, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  align-items: center;
+  width: min(380px, 100%);
+  max-width: 100%;
+}
+
+/* Circular Radar Interface */
+.radar-scope {
+  position: relative;
+  width: clamp(192px, 60vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.92);
+  will-change: transform, opacity;
+  animation: radar-scope-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+@keyframes radar-scope-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Subtle ambient glow inside scope */
+.radar-aura {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 129, 62, 0.14) 0%, rgba(255, 156, 103, 0.04) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Subtle Radial Grid Crosshairs */
+.radar-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
   overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.3) 94%, transparent 100%);
+  mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.3) 94%, transparent 100%);
 }
 
-.loader-card::before,
-.loader-card::after {
-  content: "";
+.radar-axis {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  left: 50%;
+  top: 50%;
+  background: rgba(245, 245, 245, 0.055);
+}
+
+.radar-axis-v {
+  width: 1px;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.radar-axis-h {
+  width: 100%;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.radar-axis-d1,
+.radar-axis-d2 {
+  width: 1px;
+  height: 100%;
+  background: rgba(245, 245, 245, 0.032);
+}
+
+.radar-axis-d1 {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.radar-axis-d2 {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Concentric Radar Rings */
+.radar-rings {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 
-.loader-card::before {
-  top: 0;
-  left: 0;
-  border-top: 2px solid var(--orange);
-  border-left: 2px solid var(--orange);
-  border-top-left-radius: 18px;
-}
-
-.loader-card::after {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px solid var(--orange);
-  border-right: 2px solid var(--orange);
-  border-bottom-right-radius: 18px;
-}
-
-.loader-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.loader-brand-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.loader-brand-logo {
-  width: 32px;
-  height: auto;
-  filter: drop-shadow(0 0 8px rgba(255, 129, 62, 0.4));
-}
-
-.loader-brand-title {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #fff;
-}
-
-.loader-badge {
-  font-family: "Space Grotesk", monospace, sans-serif;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--orange);
-  background: rgba(255, 129, 62, 0.12);
-  border: 1px solid rgba(255, 129, 62, 0.3);
-  padding: 3px 8px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-
-.loader-stage {
-  position: relative;
-  width: 100%;
-  height: 84px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-bottom: 4px;
-}
-
-.loader-runner {
+.radar-ring {
   position: absolute;
-  bottom: 10px;
-  left: 0;
-  width: 46px;
-  height: 52px;
-  transform: translateX(0);
-  will-change: transform;
-  pointer-events: none;
-  z-index: 2;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.88);
+  opacity: 0;
 }
 
-.loader-robot {
-  width: 46px;
-  height: 52px;
-  overflow: visible;
-  filter: drop-shadow(0 4px 12px rgba(255, 129, 62, 0.35));
-}
-
-.loader-robot svg {
+.radar-ring-1 {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  border: 1px solid rgba(255, 129, 62, 0.2);
+  box-shadow: inset 0 0 28px rgba(255, 129, 62, 0.04);
+  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
 }
 
-.loader-track-wrap {
-  position: relative;
-  width: 100%;
-  height: 14px;
-  display: flex;
-  align-items: center;
+.radar-ring-2 {
+  width: 80%;
+  height: 80%;
+  border: 1px solid rgba(245, 245, 245, 0.075);
+  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 210ms forwards;
 }
 
-.loader-track {
-  position: relative;
-  width: 100%;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  overflow: visible;
+.radar-ring-3 {
+  width: 60%;
+  height: 60%;
+  border: 1px solid rgba(245, 245, 245, 0.06);
+  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
 }
 
-.loader-track-fill {
+.radar-ring-4 {
+  width: 42%;
+  height: 42%;
+  border: 1px solid rgba(255, 156, 103, 0.22);
+  animation: radar-ring-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+}
+
+@keyframes radar-ring-in {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Glowing 360° Conic Radar Sweep */
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 262deg,
+    rgba(255, 129, 62, 0.035) 295deg,
+    rgba(255, 156, 103, 0.14) 334deg,
+    rgba(255, 129, 62, 0.34) 358deg,
+    rgba(255, 156, 103, 0.56) 360deg
+  );
+  will-change: transform, opacity;
+  animation:
+    radar-sweep-reveal 460ms ease 220ms forwards,
+    radar-sweep-spin 2.2s linear 220ms infinite;
+}
+
+/* Razor-thin leading scanner beam along 0° */
+.radar-sweep::before {
+  content: "";
   position: absolute;
   top: 0;
-  left: 0;
-  bottom: 0;
-  width: 0%;
-  background: linear-gradient(90deg, #ff5e1e, #ff813e, #ffa05c);
-  border-radius: 999px;
-  box-shadow: 0 0 10px rgba(255, 129, 62, 0.8), 0 0 20px rgba(255, 129, 62, 0.4);
+  left: 50%;
+  width: 1.5px;
+  height: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 156, 103, 0.95) 0%,
+    rgba(255, 129, 62, 0.65) 58%,
+    rgba(255, 129, 62, 0) 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 129, 62, 0.78);
 }
 
-.loader-track-lead {
+@keyframes radar-sweep-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes radar-sweep-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Detected Scanning Points (synchronized with sweep angle / 2.2s rotation) */
+.radar-blip {
   position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 8px;
-  height: 10px;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: 0 0 12px rgba(255, 129, 62, 1), 0 0 4px #fff;
-}
-
-.loader-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.loader-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.loader-pulse-dot {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 8px var(--orange);
-  animation: loader-dot-pulse 1.2s ease-in-out infinite;
+  background: #FF9C67;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: radar-blip-ping 2.2s ease-out infinite;
 }
 
-.loader-status-text {
-  font-family: "Space Grotesk", monospace, sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  text-transform: uppercase;
+.radar-blip::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 156, 103, 0.7);
+  opacity: 0;
+  transform: scale(0.5);
+  animation: radar-blip-echo 2.2s ease-out infinite;
+  animation-delay: inherit;
 }
 
-.loader-counter {
-  font-family: "Space Grotesk", monospace, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.04em;
+/* Polar coordinates timed directly to beam passage: 220ms start + (angle/360)*2200ms */
+.radar-blip-1 {
+  left: 67.8%;
+  top: 16.5%;
+  animation-delay: 391ms;
 }
 
-.loader-percent-symbol {
-  font-size: 0.72rem;
-  color: var(--orange);
-  margin-left: 2px;
+.radar-blip-2 {
+  left: 92.8%;
+  top: 45.5%;
+  animation-delay: 733ms;
 }
 
-@keyframes loader-dot-pulse {
+.radar-blip-3 {
+  left: 66.4%;
+  top: 80.9%;
+  animation-delay: 1149ms;
+}
 
+.radar-blip-4 {
+  left: 19.8%;
+  top: 79.2%;
+  animation-delay: 1601ms;
+}
+
+.radar-blip-5 {
+  left: 24.0%;
+  top: 29.7%;
+  animation-delay: 2102ms;
+}
+
+@keyframes radar-blip-ping {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+    box-shadow: 0 0 10px #FF813E, 0 0 22px rgba(255, 156, 103, 0.85);
+  }
+
+  18% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 8px rgba(255, 129, 62, 0.55);
+  }
+
+  46% {
+    opacity: 0.16;
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: none;
+  }
+
+  100% {
+    opacity: 0.1;
+    transform: translate(-50%, -50%) scale(0.75);
+    box-shadow: none;
+  }
+}
+
+@keyframes radar-blip-echo {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.5);
+  }
+
+  26% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* Center Official ORYTINGO Logo (Unmodified) */
+.radar-core {
+  position: relative;
+  z-index: 5;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(8, 9, 11, 0.94) 52%, rgba(8, 9, 11, 0.55) 82%, transparent 100%);
+}
+
+.radar-core-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 129, 62, 0.28) 0%, rgba(255, 156, 103, 0.08) 55%, transparent 76%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: radar-core-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes radar-core-breathe {
   0%,
   100% {
-    opacity: 0.4;
-    transform: scale(0.85);
+    opacity: 0.65;
+    transform: scale(0.96);
   }
 
   50% {
     opacity: 1;
-    transform: scale(1.2);
+    transform: scale(1.06);
+  }
+}
+
+.radar-logo {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.9);
+  filter: drop-shadow(0 0 12px rgba(255, 129, 62, 0.35));
+  animation: radar-logo-in 650ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+}
+
+@keyframes radar-logo-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Brand Name & Tagline Below Radar */
+.radar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: clamp(20px, 4vw, 28px);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: radar-fade-up 620ms cubic-bezier(0.16, 1, 0.3, 1) 360ms forwards;
+}
+
+.radar-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.25rem, 3.8vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F5F5F5;
+  letter-spacing: clamp(0.22em, 0.6vw, 0.3em);
+  text-indent: clamp(0.22em, 0.6vw, 0.3em);
+}
+
+.radar-tagline {
+  margin-top: 8px;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: clamp(0.56rem, 1.5vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.16em, 0.45vw, 0.24em);
+  text-indent: clamp(0.16em, 0.45vw, 0.24em);
+  text-transform: uppercase;
+  color: rgba(245, 245, 245, 0.56);
+  white-space: nowrap;
+}
+
+@keyframes radar-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Minimal Loading Progress Indicator */
+.radar-progress-wrap {
+  width: min(210px, 64vw);
+  margin-top: clamp(18px, 3.5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: radar-fade-up 580ms cubic-bezier(0.16, 1, 0.3, 1) 460ms forwards;
+}
+
+.radar-progress-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(245, 245, 245, 0.1);
+  overflow: hidden;
+}
+
+.radar-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF813E 0%, #FF9C67 100%);
+  box-shadow: 0 0 12px rgba(255, 129, 62, 0.6);
+  transition: width 120ms linear;
+}
+
+.radar-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.radar-status-text {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(245, 245, 245, 0.48);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.radar-percent {
+  font-family: "Space Grotesk", monospace, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  color: #FF9C67;
+}
+
+@media (max-width: 480px) {
+  .radar-scope {
+    width: clamp(185px, 58vw, 240px);
+  }
+
+  .radar-progress-wrap {
+    width: min(195px, 68vw);
+  }
+}
+
+@media (max-height: 540px) {
+  .radar-scope {
+    width: min(46dvh, 210px);
+  }
+
+  .radar-brand {
+    margin-top: 12px;
+  }
+
+  .radar-progress-wrap {
+    margin-top: 12px;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader.radar-loader,
+  .radar-scope,
+  .radar-ring,
+  .radar-sweep,
+  .radar-blip,
+  .radar-blip::after,
+  .radar-core-glow,
+  .radar-logo,
+  .radar-brand,
+  .radar-progress-wrap,
+  .radar-progress-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .radar-scope,
+  .radar-ring,
+  .radar-logo,
+  .radar-brand,
+  .radar-progress-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .radar-sweep {
+    opacity: 0.65 !important;
+    transform: rotate(35deg) !important;
+  }
+
+  .radar-blip {
+    opacity: 0.75 !important;
+    transform: translate(-50%, -50%) scale(1) !important;
   }
 }
 
@@ -3270,20 +3558,17 @@ html:not(.page-loading) #mascot.ready,
   overflow: visible;
 }
 
-#robot .px,
-.loader-robot .px {
+#robot .px {
   -webkit-transform-box: view-box;
   transform-box: view-box;
 }
 
-#robot .breath,
-.loader-robot .breath {
+#robot .breath {
   -webkit-animation: mascot-breath 2.6s ease-in-out infinite;
   animation: mascot-breath 2.6s ease-in-out infinite;
 }
 
-#robot .eye,
-.loader-robot .eye {
+#robot .eye {
   -webkit-transform-box: fill-box;
   transform-box: fill-box;
   -webkit-transform-origin: center;
@@ -3292,108 +3577,86 @@ html:not(.page-loading) #mascot.ready,
   animation: mascot-blink 4.2s infinite;
 }
 
-#robot .eye.r,
-.loader-robot .eye.r {
+#robot .eye.r {
   animation-delay: 0.02s;
 }
 
-#robot .core,
-.loader-robot .core {
+#robot .core {
   -webkit-animation: mascot-pulse 1.8s ease-in-out infinite;
   animation: mascot-pulse 1.8s ease-in-out infinite;
 }
 
-#robot .bulb,
-.loader-robot .bulb {
+#robot .bulb {
   -webkit-animation: mascot-pulse 1.2s ease-in-out infinite;
   animation: mascot-pulse 1.2s ease-in-out infinite;
 }
 
 #robot .thigh,
 #robot .shin,
-#robot .arm,
-.loader-robot .thigh,
-.loader-robot .shin,
-.loader-robot .arm {
+#robot .arm {
   will-change: transform;
 }
 
-#robot.run .breath,
-.loader-robot.run .breath {
+#robot.run .breath {
   -webkit-animation: mascot-bob 0.3s ease-in-out infinite;
   animation: mascot-bob 0.3s ease-in-out infinite;
 }
 
-#robot.run .thigh,
-.loader-robot.run .thigh {
+#robot.run .thigh {
   -webkit-animation: mascot-thigh 0.6s ease-in-out infinite;
   animation: mascot-thigh 0.6s ease-in-out infinite;
 }
 
-#robot.run .shin,
-.loader-robot.run .shin {
+#robot.run .shin {
   -webkit-animation: mascot-shin 0.6s ease-in-out infinite;
   animation: mascot-shin 0.6s ease-in-out infinite;
 }
 
-#robot.run .arm,
-.loader-robot.run .arm {
+#robot.run .arm {
   -webkit-animation: mascot-arm 0.6s ease-in-out infinite;
   animation: mascot-arm 0.6s ease-in-out infinite;
 }
 
 #robot.run .thigh.l,
 #robot.run .shin.l,
-#robot.run .arm.r,
-.loader-robot.run .thigh.l,
-.loader-robot.run .shin.l,
-.loader-robot.run .arm.r {
+#robot.run .arm.r {
   -webkit-animation-delay: -0.3s;
   animation-delay: -0.3s;
 }
 
 #robot.run .thigh.r,
 #robot.run .shin.r,
-#robot.run .arm.l,
-.loader-robot.run .thigh.r,
-.loader-robot.run .shin.r,
-.loader-robot.run .arm.l {
+#robot.run .arm.l {
   -webkit-animation-delay: 0s;
   animation-delay: 0s;
 }
 
-#robot .thigh.l,
-.loader-robot .thigh.l {
+#robot .thigh.l {
   -webkit-transform-origin: 34px 66px;
   transform-origin: 34px 66px;
 }
 
-#robot .thigh.r,
-.loader-robot .thigh.r {
+#robot .thigh.r {
   -webkit-transform-origin: 46px 66px;
   transform-origin: 46px 66px;
 }
 
-#robot .shin.l,
-.loader-robot .shin.l {
+#robot .shin.l {
   -webkit-transform-origin: 34px 74px;
   transform-origin: 34px 74px;
 }
 
-#robot .shin.r,
-.loader-robot .shin.r {
+#robot .shin.r {
   -webkit-transform-origin: 46px 74px;
   transform-origin: 46px 74px;
 }
 
-#robot .arm.l,
-.loader-robot .arm.l {
+#robot .arm.l {
   -webkit-transform-origin: 25.5px 51px;
   transform-origin: 25.5px 51px;
 }
 
-#robot .arm.r,
-.loader-robot .arm.r {
+#robot .arm.r {
   -webkit-transform-origin: 54.5px 51px;
   transform-origin: 54.5px 51px;
 }
