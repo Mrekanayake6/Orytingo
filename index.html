@@ -26,15 +26,6 @@
   <script>
     (() => {
       const root = document.documentElement;
-      root.classList.add("white-theme");
-      try {
-        if (localStorage.getItem("orytingo_xmas") !== "off") {
-          root.classList.add("xmas-theme");
-        }
-      } catch (e) {
-        root.classList.add("xmas-theme");
-      }
-
       if (document.readyState === "complete") return;
 
       root.classList.add("page-loading");
@@ -59,10 +50,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
   <link rel="manifest" href="site.webmanifest?v=4">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#08090b">
   <link rel="stylesheet" href="new.css?v=4.9">
-  <link rel="stylesheet" href="white-theme.css?v=1.0">
-  <link rel="stylesheet" href="christmas.css?v=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     media="print" onload="this.media='all'">
   <noscript>
@@ -148,8 +137,7 @@
   <header class="nav-bar" id="navBar">
     <div class="nav-inner">
       <a href="#home" class="logo">
-        <img src="logo-light.webp" data-light-src="logo-light.webp" data-dark-src="logo.webp"
-          alt="OryTingo Networks &amp; Software Solutions logo" class="logo-mark-img" width="42"
+        <img src="logo.webp" alt="OryTingo Networks &amp; Software Solutions logo" class="logo-mark-img" width="42"
           height="24" decoding="async">
         <span class="logo-text">ORYTINGO</span>
       </a>
@@ -319,8 +307,7 @@
             <span class="hero-logo-desktop" id="heroDesktopLogoSuffix">
               <div class="hero-logo-desktop-box" id="heroDesktopLogoBox">
                 <div class="hero-logo-glow" aria-hidden="true"></div>
-                <img src="assets/hero-logo-light.png" data-light-src="assets/hero-logo-light.png"
-                  data-dark-src="assets/hero-logo.png" alt="ORYTINGO Networks &amp; Software Solutions logo"
+                <img src="assets/hero-logo.png" alt="ORYTINGO Networks &amp; Software Solutions logo"
                   class="hero-logo-img" width="180" height="160" decoding="async" fetchpriority="high">
               </div>
             </span>
@@ -688,8 +675,7 @@
       <div class="section-inner about-inner">
         <div class="about-visual" aria-hidden="true">
           <div class="about-badge">
-            <img src="logo-full-light.webp" data-light-src="logo-full-light.webp" data-dark-src="logo-full.webp"
-              alt="OryTingo Networks &amp; Software Solutions" class="about-logo-img"
+            <img src="logo-full.webp" alt="OryTingo Networks &amp; Software Solutions" class="about-logo-img"
               width="288" height="272" loading="lazy">
           </div>
         </div>
@@ -947,16 +933,8 @@
                 <circle cx="54.5" cy="63" r="2.4" fill="#ff7a1a" />
               </g>
               <rect x="35" y="42" width="10" height="5" rx="2" fill="#1b1e23" />
-              <g class="robot-antenna">
-                <path d="M40 15V8" stroke="#6b727d" stroke-width="1.6" stroke-linecap="round" />
-                <circle class="bulb" cx="40" cy="6" r="3.2" fill="#ff8a2a" />
-              </g>
-              <g class="xmas-hat">
-                <path d="M23 16 C27 4 42 0 54 7 L58 12 C49 10 45 14 48 16 Z" fill="#d62828" />
-                <path d="M27 16 C31 7 43 4 53 9 C46 10 43 13 44 16 Z" fill="#b31d22" opacity=".45" />
-                <rect x="21" y="13.5" width="32" height="5" rx="2.5" fill="#ffffff" stroke="#e5e0d5" stroke-width=".6" />
-                <circle cx="58" cy="11.5" r="3.2" fill="#ffffff" stroke="#e5e0d5" stroke-width=".6" />
-              </g>
+              <path d="M40 15V8" stroke="#6b727d" stroke-width="1.6" stroke-linecap="round" />
+              <circle class="bulb" cx="40" cy="6" r="3.2" fill="#ff8a2a" />
               <rect x="14" y="25" width="6" height="11" rx="3" fill="#ff7a1a" />
               <rect x="60" y="25" width="6" height="11" rx="3" fill="#ff7a1a" />
               <rect x="19" y="14" width="42" height="31" rx="13" fill="url(#metal)" stroke="#434952"
@@ -974,8 +952,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=5.1" defer></script>
-  <script src="christmas.js?v=1.0" defer></script>
+  <script src="script.js?v=5.0" defer></script>
 
 </body>
 

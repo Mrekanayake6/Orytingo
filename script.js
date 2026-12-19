@@ -8,23 +8,6 @@
   if (/^((?!chrome|android).)*safari/i.test(ua) || /iPad|iPhone|iPod/.test(ua)) {
     document.documentElement.classList.add("is-webkit-safari");
   }
-
-  const syncThemeLogos = () => {
-    const isLight = document.documentElement.classList.contains("white-theme");
-    document.querySelectorAll("img[data-light-src][data-dark-src]").forEach((img) => {
-      const targetSrc = isLight ? img.dataset.lightSrc : img.dataset.darkSrc;
-      if (targetSrc && img.getAttribute("src") !== targetSrc) {
-        img.setAttribute("src", targetSrc);
-      }
-    });
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", syncThemeLogos);
-  } else {
-    syncThemeLogos();
-  }
-  window.addEventListener("orytingo:theme-change", syncThemeLogos);
 })();
 
 (() => {
@@ -584,7 +567,6 @@
   if (!greetingEls.length) return;
 
   const GREETING_ICONS = {
-    "MERRY CHRISTMAS": '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path><circle cx="12" cy="12" r="2.2"></circle>',
     "GOOD MORNING": '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>',
     "GOOD AFTERNOON": '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>',
     "GOOD EVENING": '<path d="M17 18a5 5 0 0 0-10 0M12 2v4M4.22 10.22l2.83 2.83M1 18h22M19.78 10.22l-2.83 2.83"></path>',
@@ -629,11 +611,6 @@
 
     // Normalize hour into 0-23 range (handles midnight transition where 24 -> 0)
     hour = ((hour % 24) + 24) % 24;
-
-    // Display holiday greeting when Christmas decoration pack is active (unless testing hourly time)
-    if (typeof overrideHour !== "number" && document.documentElement.classList.contains("xmas-theme")) {
-      return { greeting: "MERRY CHRISTMAS", timeZone, hour };
-    }
 
     // Greeting Schedule:
     // 05:00–11:59 → GOOD MORNING
@@ -684,11 +661,6 @@
 
   // 1. Initial calculation on page load
   updateGreeting(true);
-
-  // React immediately when xmas-theme toggle switches
-  window.addEventListener("orytingo:xmas-change", () => {
-    updateGreeting(false);
-  });
 
   // 2. Check periodically for period shifts (every 60s)
   setInterval(() => updateGreeting(false), 60000);
@@ -1530,21 +1502,6 @@
       '<circle cx="14" cy="25.5" r="1.1" fill="#ffe2bd"/>' +
       '<circle cx="28" cy="25.5" r="1.1" fill="#ffe2bd"/>' +
       '<circle cx="42" cy="25.5" r="1.1" fill="#ffe2bd"/>' +
-      /* Holiday Express overlay (visible only under html.xmas-theme) */
-      '<g class="rbs-xmas" aria-hidden="true">' +
-        '<path d="M4.5 2.6 Q10.5 -4.2 17.5 1.2 L16.2 2.6 Z" fill="#d62828"/>' +
-        '<rect x="3.5" y="1.6" width="13.5" height="2.1" rx="1.05" fill="#ffffff"/>' +
-        '<circle cx="17.8" cy="1.2" r="1.4" fill="#ffffff"/>' +
-        '<path d="M18.5 7.4 Q26 10.6 33.5 7.4 Q41 10.6 48.5 7.4" fill="none" stroke="#2d6a4f" stroke-width="1.2" stroke-linecap="round"/>' +
-        '<circle class="rbs-xbulb rbs-xb1" cx="22.5" cy="8.9" r="1.1" fill="#ff813e"/>' +
-        '<circle class="rbs-xbulb rbs-xb2" cx="26.5" cy="9.1" r="1.1" fill="#f4b942"/>' +
-        '<circle class="rbs-xbulb rbs-xb3" cx="30.5" cy="8.7" r="1.1" fill="#e63946"/>' +
-        '<circle class="rbs-xbulb rbs-xb4" cx="37" cy="8.9" r="1.1" fill="#2ec4b6"/>' +
-        '<circle class="rbs-xbulb rbs-xb5" cx="41.5" cy="9.1" r="1.1" fill="#f4b942"/>' +
-        '<circle class="rbs-xbulb rbs-xb6" cx="45.5" cy="8.6" r="1.1" fill="#ff813e"/>' +
-        '<circle cx="31" cy="15.5" r="3.1" fill="none" stroke="#2d6a4f" stroke-width="1.6"/>' +
-        '<circle cx="31" cy="12.6" r="0.9" fill="#e63946"/>' +
-      '</g>' +
     '</g>' +
     '</svg>';
 
