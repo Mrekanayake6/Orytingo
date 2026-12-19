@@ -1,0 +1,342 @@
+/* ============================================================
+   ORYTINGO — Modular Christmas Decoration Pack
+   Scoped strictly under html.xmas-theme
+   ============================================================ */
+
+/* Default hidden state when xmas-theme is toggled off */
+#loaderRobot .xmas-hat,
+#robot .xmas-hat,
+.rbs-xmas,
+.xmas-wordmark-hat,
+.xmas-lights,
+#xmasSnowCanvas {
+  display: none;
+}
+
+html.xmas-theme #loaderRobot .xmas-hat,
+html.xmas-theme #robot .xmas-hat,
+html.xmas-theme .rbs-xmas {
+  display: inline;
+}
+
+html.xmas-theme #loaderRobot .robot-antenna,
+html.xmas-theme #robot .robot-antenna {
+  display: none;
+  opacity: 0;
+}
+
+/* ============================================================
+   Ambient Winter Snowfall Canvas
+   ============================================================ */
+#xmasSnowCanvas {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9992;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+html.xmas-theme #xmasSnowCanvas {
+  display: block;
+}
+
+html.page-loading #xmasSnowCanvas,
+html.page-loading .xmas-toggle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   Header Fairy Lights Scalloped Banner
+   ============================================================ */
+.nav-bar {
+  position: sticky;
+}
+
+html.xmas-theme .xmas-lights {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 2px);
+  width: 100%;
+  height: 26px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.xmas-lights svg {
+  display: block;
+  width: 100%;
+  height: 26px;
+  overflow: visible;
+}
+
+.xmas-wire {
+  fill: none;
+  stroke: rgba(82, 82, 82, 0.34);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+html:not(.white-theme) .xmas-wire {
+  stroke: rgba(245, 245, 245, 0.24);
+}
+
+.xmas-bulb-cap {
+  fill: #27272a;
+}
+
+.xmas-bulb {
+  -webkit-transform-box: fill-box;
+  transform-box: fill-box;
+  -webkit-transform-origin: 50% 10%;
+  transform-origin: 50% 10%;
+  -webkit-animation: xmas-twinkle var(--twinkle-dur, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  animation: xmas-twinkle var(--twinkle-dur, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.xmas-bulb-halo {
+  opacity: 0.42;
+  -webkit-animation: xmas-halo-pulse var(--twinkle-dur, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  animation: xmas-halo-pulse var(--twinkle-dur, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+@-webkit-keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    -webkit-transform: scale(0.94);
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@-webkit-keyframes xmas-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes xmas-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.62;
+  }
+}
+
+/* ============================================================
+   Hero Wordmark Leading "O" Santa Hat
+   ============================================================ */
+html.xmas-theme #heroCharsWrap .orytingo-char-span:first-child {
+  position: relative;
+}
+
+html.xmas-theme .xmas-wordmark-hat {
+  display: block;
+  position: absolute;
+  top: -0.34em;
+  left: -0.14em;
+  width: 0.72em;
+  height: 0.56em;
+  pointer-events: none;
+  z-index: 4;
+  -webkit-transform: rotate(-16deg);
+  transform: rotate(-16deg);
+  -webkit-transform-origin: 50% 82%;
+  transform-origin: 50% 82%;
+  filter: drop-shadow(0 3px 6px rgba(10, 10, 10, 0.14));
+}
+
+@media (max-width: 480px) {
+  html.xmas-theme .xmas-wordmark-hat {
+    top: -0.32em;
+    left: -0.12em;
+    width: 0.68em;
+    height: 0.53em;
+  }
+}
+
+/* ============================================================
+   Holiday Express Train Bulb Twinkle
+   ============================================================ */
+html.xmas-theme .rbs-xbulb {
+  -webkit-animation: xmas-twinkle 1.6s ease-in-out infinite;
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+
+html.xmas-theme .rbs-xb2 {
+  -webkit-animation-delay: 0.3s;
+  animation-delay: 0.3s;
+}
+
+html.xmas-theme .rbs-xb3 {
+  -webkit-animation-delay: 0.6s;
+  animation-delay: 0.6s;
+}
+
+html.xmas-theme .rbs-xb4 {
+  -webkit-animation-delay: 0.9s;
+  animation-delay: 0.9s;
+}
+
+html.xmas-theme .rbs-xb5 {
+  -webkit-animation-delay: 1.15s;
+  animation-delay: 1.15s;
+}
+
+html.xmas-theme .rbs-xb6 {
+  -webkit-animation-delay: 1.4s;
+  animation-delay: 1.4s;
+}
+
+/* ============================================================
+   Festive Mode Floating Toggle (Bottom-Left)
+   ============================================================ */
+.xmas-toggle {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9993;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #ece6da;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0a0a0a;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px -10px rgba(10, 10, 10, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.35s ease;
+}
+
+.xmas-toggle:hover {
+  transform: translateY(-2px);
+  border-color: #ff813e;
+  box-shadow: 0 14px 32px -10px rgba(255, 129, 62, 0.3);
+}
+
+.xmas-toggle:active {
+  transform: scale(0.96);
+}
+
+.xmas-toggle:focus-visible {
+  outline: 2px solid #ff813e;
+  outline-offset: 2px;
+}
+
+html.xmas-theme .xmas-toggle {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: rgba(255, 129, 62, 0.42);
+  box-shadow: 0 12px 30px -10px rgba(10, 10, 10, 0.45);
+}
+
+.xmas-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fdf6e8;
+  color: #b84a0b;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.xmas-theme .xmas-toggle-icon {
+  background: rgba(255, 129, 62, 0.16);
+  color: #ff813e;
+}
+
+.xmas-toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a3a3a3;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.xmas-theme .xmas-toggle-dot {
+  background: #ff813e;
+  box-shadow: 0 0 8px rgba(255, 129, 62, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .xmas-toggle {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    min-height: 38px;
+    padding: 6px 12px 6px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .xmas-toggle {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    padding: 5px 10px 5px 7px;
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  .xmas-toggle-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media print {
+  #xmasSnowCanvas,
+  .xmas-lights,
+  .xmas-toggle {
+    display: none !important;
+  }
+}

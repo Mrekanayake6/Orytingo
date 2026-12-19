@@ -4,6 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("white-theme");
+      try {
+        if (localStorage.getItem("orytingo_xmas") !== "off") {
+          root.classList.add("xmas-theme");
+        }
+      } catch (e) {
+        root.classList.add("xmas-theme");
+      }
+    })();
+  </script>
   <title>Page Not Found — 404 | ORYTINGO</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +29,11 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
   <link rel="manifest" href="site.webmanifest?v=4">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="new.css">
+  <link rel="stylesheet" href="new.css?v=4.9">
+  <link rel="stylesheet" href="white-theme.css?v=1.0">
+  <link rel="stylesheet" href="christmas.css?v=1.0">
 
   <style>
     .error-hero {
@@ -75,7 +90,7 @@
   <header class="nav-bar" id="navBar">
     <div class="nav-inner">
       <a href="index.html" class="logo">
-        <img src="logo.webp" alt="OryTingo logo" class="logo-mark-img" width="42" height="24" decoding="async">
+        <img src="logo-light.webp" data-light-src="logo-light.webp" data-dark-src="logo.webp" alt="OryTingo logo" class="logo-mark-img" width="42" height="24" decoding="async">
         <span class="logo-text">ORYTINGO</span>
       </a>
       <a href="index.html" class="btn btn-primary nav-cta">Go to Home</a>
@@ -109,6 +124,8 @@
     </div>
   </footer>
 
+  <script src="script.js?v=5.1" defer></script>
+  <script src="christmas.js?v=1.0" defer></script>
 </body>
 </html>
 
